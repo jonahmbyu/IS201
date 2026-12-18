@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surfboard Finder</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #003b5c, #0097a7);
+    min-height: 100vh;
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 40px 15px;
+}
+.container {
+    background: white;
+    color: #123456;
+    max-width: 500px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #0004;
+}
+select, button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 20px;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+button {
+    background: #007b91;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+button:hover {
+    background: #00576b;
+}
+#result {
+    background: #e0f7fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+a { color: #00576b; }
+</style>
+</head>
+<body>
+
+<h1>Surfboard Finder</h1>
+<p>Find the right board for your next surf session.</p>
+
+<div class="container">
+
+<label>Your Skill Level</label>
+<select id="skill">
+    <option value="beginner">Beginner</option>
+    <option value="intermediate">Intermediate</option>
+    <option value="advanced">Advanced</option>
+</select>
+
+<label>Wave Height</label>
+<select id="waves">
+    <option value="small">1-2 feet</option>
+    <option value="medium">3-5 feet</option>
+    <option value="large">6+ feet</option>
+</select>
+
+<label>Surfing Style</label>
+<select id="style">
+    <option value="cruise">Relaxed cruising</option>
+    <option value="performance">Turns and performance</option>
+    <option value="speed">Speed and flow</option>
+</select>
+
+<button onclick="recommend()">Find My Board</button>
+
+<div id="result">Your recommendation will appear here.</div>
+
+<a href="scratch.html">Back to Surfing Website</a>
+
+</div>
+
+<script>
+function recommend() {
+    const skill = document.getElementById("skill").value;
+    const waves = document.getElementById("waves").value;
+    const style = document.getElementById("style").value;
+
+    let board;
+    let reason;
+
+    if (skill === "beginner" && waves === "large") {
+        board = "Wait for smaller waves";
+        reason = "Choose beginner-friendly conditions and surf with an instructor.";
+    } else if (skill === "beginner") {
+        board = "8-9 ft Foam Board";
+        reason = "Extra stability and easier paddling.";
+    } else if (waves === "large") {
+        board = "Step-Up Surfboard";
+        reason = "Designed for more powerful waves. Only surf within your ability.";
+    } else if (style === "cruise") {
+        board = "Longboard";
+        reason = "Great for smooth turns and relaxed surfing.";
+    } else if (waves === "small" || style === "speed") {
+        board = "Fish Surfboard";
+        reason = "Generates speed in smaller waves.";
+    } else {
+        board = "Performance Shortboard";
+        reason = "Designed for responsive turns and maneuvers.";
+    }
+
+    document.getElementById("result").innerHTML =
+        "<h2>" + board + "</h2><p>" + reason + "</p>";
+}
+</script>
+
+</body>
+</html>
